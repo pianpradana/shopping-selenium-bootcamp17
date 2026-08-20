@@ -1,15 +1,3 @@
-# Node modules
+
 node_modules/
-
-# Mochawesome reports
 mochawesome-report/
-
-# Log files
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.eslintcache
-
-# Driver & System logs
-chromedriver.log
-geckodriver.log
