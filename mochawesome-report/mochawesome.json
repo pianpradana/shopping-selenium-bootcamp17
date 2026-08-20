@@ -1,0 +1,178 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 3,
+    "passes": 3,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-08-20T13:47:47.097Z",
+    "end": "2026-08-20T13:47:56.442Z",
+    "duration": 9345,
+    "testsRegistered": 3,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "84341952-bd79-4743-90cd-146f7953f42d",
+      "title": "",
+      "fullFile": "C:\\Users\\asus\\Downloads\\shopping-selenium-bootcamp17\\shop.test.js",
+      "file": "\\shop.test.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "8c924fce-a751-4813-8d95-d159f6777a1d",
+          "title": "E-Commerce Flow",
+          "fullFile": "C:\\Users\\asus\\Downloads\\shopping-selenium-bootcamp17\\shop.test.js",
+          "file": "\\shop.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"E-Commerce Flow\"",
+              "fullTitle": "E-Commerce Flow \"before all\" hook in \"E-Commerce Flow\"",
+              "timedOut": false,
+              "duration": 1523,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "driver = await new Builder().forBrowser(\"chrome\").build();\nawait driver.manage().window().maximize();",
+              "err": {},
+              "uuid": "06490738-33ff-474e-ab7c-5c340e187a4f",
+              "parentUUID": "8c924fce-a751-4813-8d95-d159f6777a1d",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after all\" hook in \"E-Commerce Flow\"",
+              "fullTitle": "E-Commerce Flow \"after all\" hook in \"E-Commerce Flow\"",
+              "timedOut": false,
+              "duration": 122,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.quit();",
+              "err": {},
+              "uuid": "a78f50f4-0aba-440d-9b6f-0c5368e6b340",
+              "parentUUID": "8c924fce-a751-4813-8d95-d159f6777a1d",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "1. User ke halaman login dan masuk ke web belajar bareng",
+              "fullTitle": "E-Commerce Flow 1. User ke halaman login dan masuk ke web belajar bareng",
+              "timedOut": false,
+              "duration": 4025,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.get(\"https://belajar-bareng.onrender.com/\");\n\nawait driver.wait(until.elementLocated(By.xpath(\"//input[@placeholder='Username']\")), 10000).sendKeys(\"admin\");\nawait driver.findElement(By.xpath(\"//input[@placeholder='Password']\")).sendKeys(\"admin\");\nawait driver.findElement(By.xpath(\"//button[normalize-space()='Sign in']\")).click();\n\nawait driver.wait(until.elementLocated(By.className(\"shop-btn\")), 10000).click();\n\nawait driver.wait(until.urlContains(\"Shop\"), 10000);\nassert.strictEqual(await driver.getCurrentUrl(), \"https://belajar-bareng.onrender.com/Shop\");\nawait driver.sleep(1000);",
+              "err": {},
+              "uuid": "786324c9-6bd5-4747-909a-7b6a319b07e1",
+              "parentUUID": "8c924fce-a751-4813-8d95-d159f6777a1d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "2. User ke halaman shop dan add barang ke cart",
+              "fullTitle": "E-Commerce Flow 2. User ke halaman shop dan add barang ke cart",
+              "timedOut": false,
+              "duration": 1197,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.wait(until.elementLocated(By.xpath(\"//button[@data-testid='add-to-cart-7']\")), 10000).click();\nawait driver.wait(until.elementLocated(By.xpath(\"//div[@data-testid='cart-button']\")), 5000).click();\nawait driver.wait(until.elementLocated(By.xpath(\"//button[normalize-space()='+']\")), 5000).click();\nawait driver.findElement(By.xpath(\"//button[normalize-space()='Checkout']\")).click();\nawait driver.sleep(1000);",
+              "err": {},
+              "uuid": "5b91e88b-d790-4eec-bf42-cac7696a4a4d",
+              "parentUUID": "8c924fce-a751-4813-8d95-d159f6777a1d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "3. User mengisi form checkout dan isi captcha",
+              "fullTitle": "E-Commerce Flow 3. User mengisi form checkout dan isi captcha",
+              "timedOut": false,
+              "duration": 2465,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.wait(until.elementLocated(By.xpath(\"//input[@placeholder='Enter name']\")), 5000).sendKeys(\"Alfian Rifqi Pradana\");\nawait driver.findElement(By.xpath(\"//input[@placeholder='Enter email']\")).sendKeys(\"alfianpradana4@gmail.com\");\nawait driver.findElement(By.xpath(\"//input[contains(@placeholder, 'address')] | //textarea[contains(@placeholder, 'address')]\")).sendKeys(\"Tangerang Selatan\");\nconst label = await driver.findElement(By.xpath(\"//label[@class='captcha-label'] | //span[@data-testid='captcha-question']\"));\nconst words = (await label.getText()).split(\" \");\nconst x = parseInt(words[2]);\nconst y = parseInt(words[4].replace(\"?\", \"\"));\n\nawait driver.findElement(By.xpath(\"//input[@placeholder='Enter answer']\")).sendKeys((x + y).toString());\nawait driver.findElement(By.xpath(\"//input[@type='checkbox']\")).click();\n\ntry {\n    await driver.wait(until.elementLocated(By.xpath(\"//button[normalize-space()='OK']\")), 2000).click();\n} catch (e) {}\nawait driver.findElement(By.xpath(\"//button[normalize-space()='Submit']\")).click();\nawait driver.sleep(1000);\n//Get booking code \nconst el = await driver.wait(until.elementLocated(By.xpath(\"//strong[@data-testid='booking-code']\")), 10000);\nconst code = await el.getText();\n\nconsole.log(`\\n Booking Code adalah ${code}\\n`);\nassert.ok(code);\nawait driver.sleep(1000);",
+              "err": {},
+              "uuid": "c36cab47-b510-4821-a177-dbd314e3982a",
+              "parentUUID": "8c924fce-a751-4813-8d95-d159f6777a1d",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "786324c9-6bd5-4747-909a-7b6a319b07e1",
+            "5b91e88b-d790-4eec-bf42-cac7696a4a4d",
+            "c36cab47-b510-4821-a177-dbd314e3982a"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 7687,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 40000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 10000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "11.8.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "8.0.1"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "mochawesome-report"
+      },
+      "version": "6.3.2"
+    }
+  }
+}
